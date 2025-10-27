@@ -1,0 +1,28 @@
+model:
+    task: video_text_to_text
+    pretrained_model_name_or_path: HuggingFaceTB/SmolVLM2-500M-Video-Instruct
+    pretrained_processor_name_or_path: HuggingFaceTB/SmolVLM2-500M-Video-Instruct
+    load_in_4bit: true
+    load_in_8bit: false
+    bnb_4bit_compute_dtype: null
+    bnb_4bit_quant_type: "nf4"
+    bnb_4bit_use_double_quant: false
+    bnb_4bit_quant_storage: "uint8"
+    torch_dtype: bfloat16
+    attn_implementation: #flash_attention_2
+    device_map: auto
+    low_cpu_mem_usage: null
+    adapter_paths: null
+
+inputs:
+    video_path_or_url: /mnt/data-vol/zac_road_buddy/raw/traffic_buddy_train+public_test/train/videos/2b840c67_386_clip_002_0008_0018_Y.mp4
+    text: Describe this video in detail
+
+generate:
+    seed: 202510
+    max_new_tokens: 512
+    do_sample: false
+
+
+device: 
+    use_cpu: false
